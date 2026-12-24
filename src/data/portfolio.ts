@@ -771,6 +771,20 @@ export const projects: CaseStudy[] = [
         ],
       },
       {
+        type: "video",
+        eyebrow: "Project Film",
+        heading: "From first sketches to the final prototype",
+        intro:
+          "Our team, Mindful Maroon Mappers, on how the project came together: the initial designs, the low-fidelity prototype we tested in class, and the high-fidelity version.",
+        video: {
+          youtubeId: "GjskyRu4vqQ",
+          poster: "/assets/projects/study-spaces-map/project-film-poster.jpg",
+          label: "Project film",
+          duration: "02:36",
+          tag: "Video",
+        },
+      },
+      {
         type: "iterations",
         eyebrow: "Design Iterations",
         heading: "Three revisions driven by in-class evaluation",
@@ -1142,6 +1156,19 @@ export const projects: CaseStudy[] = [
     },
     visual: "hydration",
     blocks: [
+      {
+        type: "video",
+        eyebrow: "Demo",
+        heading: "See the system in action",
+        intro:
+          "A walkthrough of the working prototype: the haptic wristband, the servo tapping the glass, the tilt sensor, and the live dashboard.",
+        video: {
+          youtubeId: "aSwEeqO6p_4",
+          poster: "/assets/projects/hydration-system/demo-video-poster.jpg",
+          label: "Working prototype",
+          duration: "04:28",
+        },
+      },
       {
         type: "text",
         eyebrow: "Problem",

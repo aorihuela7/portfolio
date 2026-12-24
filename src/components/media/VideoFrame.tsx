@@ -1,7 +1,8 @@
-import type { Video } from "@/data/types";
+import type { Video, YouTubeVideo } from "@/data/types";
+import { YouTubePlayer } from "./YouTubePlayer";
 
-/** Hardware-style frame with full native controls for case-study pages. */
-export function VideoFrame({ video }: { video: Video }) {
+/** Hardware-style frame for case-study videos: native controls for files, or a YouTube embed. */
+export function VideoFrame({ video }: { video: Video | YouTubeVideo }) {
   return (
     <figure className="rounded-3xl border border-line bg-surface p-2 sm:p-3">
       <div className="flex items-center justify-between px-2 pb-2 pt-1 sm:px-3">
@@ -15,17 +16,21 @@ export function VideoFrame({ video }: { video: Video }) {
           {video.duration ? ` · ${video.duration}` : ""}
         </span>
       </div>
-      <video
-        src={video.src}
-        poster={video.poster}
-        controls
-        playsInline
-        preload="metadata"
-        style={{ aspectRatio: video.aspect ?? "3 / 2" }}
-        className="w-full rounded-2xl border border-line bg-black object-contain"
-      >
-        Your browser does not support embedded video.
-      </video>
+      {"youtubeId" in video ? (
+        <YouTubePlayer video={video} />
+      ) : (
+        <video
+          src={video.src}
+          poster={video.poster}
+          controls
+          playsInline
+          preload="metadata"
+          style={{ aspectRatio: video.aspect ?? "3 / 2" }}
+          className="w-full rounded-2xl border border-line bg-black object-contain"
+        >
+          Your browser does not support embedded video.
+        </video>
+      )}
       <figcaption className="sr-only">{video.label}</figcaption>
     </figure>
   );

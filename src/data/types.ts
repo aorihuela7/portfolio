@@ -35,6 +35,12 @@ export type Video = {
   aspect?: string;
 };
 
+/** A video hosted on YouTube, for longer demos with sound. */
+export type YouTubeVideo = Pick<Video, "poster" | "label" | "duration" | "tag"> & {
+  /** The id in the video URL, e.g. "aSwEeqO6p_4". */
+  youtubeId: string;
+};
+
 /** Bespoke SVG visuals used when a tile has no photo (or as diagrams). */
 export type VisualKey =
   | "transit"
@@ -154,7 +160,7 @@ export type Block =
       eyebrow?: string;
       heading: string;
       intro?: string;
-      video: Video;
+      video: Video | YouTubeVideo;
     }
   | {
       /** A highlighted link to another page on the site or an external page. */
